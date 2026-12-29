@@ -1,5 +1,5 @@
 /* Small helpers for the root-only state files that hold keys. */
-namespace OculusLink {
+namespace OrbylisLink {
     public int64 unix_now () {
         return new DateTime.now_utc ().to_unix ();
     }

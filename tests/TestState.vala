@@ -1,6 +1,6 @@
 // The held messages and the private files, what tailscaled says (from a stand-in `tailscale`), and calls to another
 // computer (an HTTP server in this process).
-using OculusLink;
+using OrbylisLink;
 
 [CCode (cname = "g_assert_cmpint", cheader_filename = "glib.h")]
 extern void assert_cmpint64 (int64 n1, CompareOperator cmp, int64 n2);
@@ -11,7 +11,7 @@ string old_path;
 
 void set_up (void* fixture) {
     try {
-        dir = DirUtils.make_tmp ("oculus-link-XXXXXX");
+        dir = DirUtils.make_tmp ("orbylis-link-XXXXXX");
     } catch (FileError e) {
         assert_no_error (e);
     }

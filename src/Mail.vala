@@ -1,6 +1,6 @@
 /* Messages that other devices may carry: sealed to the recipient with the link's keys, so that whoever holds one can
  * neither read it nor make one up. A mailbox keeps those addressed to devices that are away. */
-namespace OculusLink {
+namespace OrbylisLink {
     public const int64 MESSAGE_LIFETIME = 24 * 3600;
     public const int MAX_MESSAGE = 48 * 1024;
 

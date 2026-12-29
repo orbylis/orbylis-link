@@ -1,5 +1,5 @@
 /* What tailscaled knows: this device, its peers, and who is at the other end of a connection. */
-namespace OculusLink {
+namespace OrbylisLink {
     public class Peer : Object {
         public string id { get; set; default = ""; }
         public string name { get; set; default = ""; }

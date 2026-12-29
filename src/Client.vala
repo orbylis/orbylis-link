@@ -1,5 +1,5 @@
-/* Calls to another Oculus computer on the tailnet. Always to an address tailscaled gave for that device. */
-namespace OculusLink {
+/* Calls to another Orbylis computer on the tailnet. Always to an address tailscaled gave for that device. */
+namespace OrbylisLink {
     public class Client : Object {
         public uint16 port { get; construct; }
         /* Methods the other computer takes a while to answer, such as starting a desktop */

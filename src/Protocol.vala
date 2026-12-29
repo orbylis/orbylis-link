@@ -1,9 +1,9 @@
 /* What two computers say to each other: JSON bodies over HTTP on the tailnet, signed with the link's
  * keys. tailscaled says which device is talking; the signature says it is the linked person's service on it. */
-namespace OculusLink {
+namespace OrbylisLink {
     public const uint16 PORT = 47632;
     public const int PROTOCOL_VERSION = 1;
-    public const string SIGNATURE_HEADER = "X-Oculus-Signature";
+    public const string SIGNATURE_HEADER = "X-Orbylis-Signature";
     /* How far apart the two clocks may be, and so how long a nonce has to be remembered */
     public const int64 MAX_CLOCK_SKEW = 300;
 

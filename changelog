@@ -1,9 +1,9 @@
-* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+* Fri Dec 25 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-3
 - test: cover the mailbox, tailscale answers and calls to another computer
 
-* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+* Fri Dec 25 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-2
 - ci: release from a green main
 
-* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
-- Initial package: a shared library instead of a copy built into oculus-family and oculus-pairing
+* Fri Dec 25 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-1
+- Initial package: a shared library instead of a copy built into orbylis-family and orbylis-pairing
 
