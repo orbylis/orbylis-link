@@ -70,11 +70,52 @@ void test_confirmation () {
     assert_cmpstr (confirmation_number ({ "ab", "c" }), CompareOperator.NE, confirmation_number ({ "a", "bc" }));
 }
 
+/* Two devices can report one hostname; what people are shown has to tell them apart */
+void test_device_names () {
+    try {
+        var folder = DirUtils.make_tmp ("link-XXXXXX");
+        var tool = Path.build_filename (folder, "tailscale");
+        FileUtils.set_contents (tool, """#!/bin/sh
+cat <<'END'
+{"BackendState": "Running",
+ "Self": {"ID": "n1", "HostName": "deck", "DNSName": "deck.tail1234.ts.net.", "TailscaleIPs": ["100.64.0.1"]},
+ "Peer": {"a": {"ID": "n2", "HostName": "deck", "DNSName": "deck-1.tail1234.ts.net.", "TailscaleIPs": ["100.64.0.2"]},
+          "b": {"ID": "n3", "HostName": "shed", "TailscaleIPs": ["100.64.0.3"]}}}
+END
+""");
+        FileUtils.chmod (tool, 0755);
+        var path = Environment.get_variable ("PATH");
+        Environment.set_variable ("PATH", folder + ":" + path, true);
+        var loop = new MainLoop ();
+        new Tailnet ().status.begin ((obj, res) => {
+            try {
+                Peer self;
+                string[] ips;
+                string state;
+                var peers = ((Tailnet) obj).status.end (res, out self, out ips, out state);
+                assert_cmpstr (self.name, CompareOperator.EQ, "deck");
+                assert_cmpstr (peers[0].name, CompareOperator.EQ, "deck-1");
+                assert_cmpstr (peers[1].name, CompareOperator.EQ, "shed");
+            } catch (GLib.Error e) {
+                error ("%s", e.message);
+            }
+            loop.quit ();
+        });
+        loop.run ();
+        Environment.set_variable ("PATH", path, true);
+        FileUtils.remove (tool);
+        DirUtils.remove (folder);
+    } catch (GLib.Error e) {
+        error ("%s", e.message);
+    }
+}
+
 int main (string[] args) {
     Test.init (ref args);
     Test.add_func ("/link/signatures", test_signatures);
     Test.add_func ("/link/replays", test_replays);
     Test.add_func ("/link/envelopes", test_envelopes);
     Test.add_func ("/link/confirmation", test_confirmation);
+    Test.add_func ("/link/device-names", test_device_names);
     return Test.run ();
 }

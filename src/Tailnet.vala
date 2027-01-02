@@ -58,9 +58,10 @@ namespace OrbylisLink {
         private static Peer peer (Json.Object node, Json.Object? users) {
             var ips = strings (node, "TailscaleIPs");
             var dns_name = str (node, "DNSName");
+            /* The tailnet's name for the device is unique; the hostname is whatever the device says it is */
             var result = new Peer () {
                 id = str (node, "ID"),
-                name = str (node, "HostName"),
+                name = dns_name != "" ? dns_name.split (".")[0] : str (node, "HostName"),
                 dns_name = dns_name.has_suffix (".") ? dns_name[0:-1] : dns_name,
                 os = str (node, "OS"),
                 ip = ips.length > 0 ? ips[0] : "",
