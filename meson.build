@@ -26,7 +26,7 @@ deps = [
 # The ABI version, not the release: it changes when a public symbol changes incompatibly
 liborbylislink = shared_library(
     'orbylislink',
-    'src/Protocol.vala', 'src/Tailnet.vala', 'src/Mail.vala', 'src/Client.vala', 'src/Keys.vala',
+    'src/Protocol.vala', 'src/Tailnet.vala', 'src/Mail.vala', 'src/Client.vala', 'src/Keys.vala', 'src/Limit.vala',
     dependencies: deps,
     vala_header: 'orbylislink.h',
     vala_vapi: 'orbylis-link-1.vapi',

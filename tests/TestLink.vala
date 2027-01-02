@@ -110,6 +110,53 @@ END
     }
 }
 
+/* Posts `size` bytes, saying the length or not, and gives the status */
+uint post (string url, int size, bool chunked) {
+    var session = new Soup.Session ();
+    var message = new Soup.Message ("POST", url);
+    var data = new uint8[size];
+    Memory.set (data, 'a', size);
+    if (chunked) {
+        message.set_request_body ("text/plain", new MemoryInputStream.from_data ((owned) data), -1);
+    } else {
+        message.set_request_body_from_bytes ("text/plain", new Bytes.take ((owned) data));
+    }
+    var loop = new MainLoop ();
+    session.send_and_read_async.begin (message, Priority.DEFAULT, null, (obj, res) => {
+        try {
+            session.send_and_read_async.end (res);
+        } catch (GLib.Error e) {
+            // A refused sender may find the connection closed on it while still sending
+            debug ("%s", e.message);
+        }
+        loop.quit ();
+    });
+    loop.run ();
+    return message.status_code;
+}
+
+void test_request_limit () {
+    try {
+        var server = new Soup.Server (null);
+        int64 longest = 0;
+        server.add_handler ("/v1", (source, message) => {
+            longest = int64.max (longest, message.get_request_body ().length);
+            message.set_status (200, null);
+        });
+        limit_requests (server, "/v1", 1000);
+        server.listen_local (0, Soup.ServerListenOptions.IPV4_ONLY);
+        var url = server.get_uris ().data.to_string () + "v1/x";
+
+        assert_cmpuint (post (url, 1000, false), CompareOperator.EQ, 200);
+        assert_cmpuint (post (url, 1000, true), CompareOperator.EQ, 200);
+        assert_cmpuint (post (url, 4 * 1024 * 1024, false), CompareOperator.NE, 200);
+        assert_cmpuint (post (url, 4 * 1024 * 1024, true), CompareOperator.NE, 200);
+        assert_true (longest == 1000);
+    } catch (GLib.Error e) {
+        error ("%s", e.message);
+    }
+}
+
 int main (string[] args) {
     Test.init (ref args);
     Test.add_func ("/link/signatures", test_signatures);
@@ -117,5 +164,6 @@ int main (string[] args) {
     Test.add_func ("/link/envelopes", test_envelopes);
     Test.add_func ("/link/confirmation", test_confirmation);
     Test.add_func ("/link/device-names", test_device_names);
+    Test.add_func ("/link/request-limit", test_request_limit);
     return Test.run ();
 }
